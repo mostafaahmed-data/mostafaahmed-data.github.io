@@ -1,0 +1,8 @@
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(inter-400.woff2) format("woff2");}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(inter-500.woff2) format("woff2");}
+@font-face{font-family:Inter;font-weight:600 700;font-display:swap;src:url(inter-600.woff2) format("woff2");}
+@font-face{font-family:Marcellus;font-weight:400;font-display:swap;src:url(marcellus.woff2) format("woff2");}
+@font-face{font-family:"Plex Arabic";font-weight:400;font-display:swap;src:url(plex-ar-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"Plex Arabic";font-weight:500;font-display:swap;src:url(plex-ar-500.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"Plex Arabic";font-weight:600 700;font-display:swap;src:url(plex-ar-600.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"El Messiri";font-weight:400 700;font-display:swap;src:url(messiri-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
