@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Container scan</title>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#12262b;--mut:#557077;--teal:#008c95;--or:#e85d04}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;font:16px/1.45 Saira,Arial,sans-serif;color:var(--ink);background:linear-gradient(#fdfefe 0,#e9f1f1 62%,#cfdcdc 100%);overflow:hidden}
+#v{position:absolute;inset:0}
+h1{font:700 clamp(28px,4.2vw,54px)/1 "Saira Condensed",Arial,sans-serif;margin:0}
+.ui{position:absolute;pointer-events:none}.ui>*{pointer-events:auto}
+.tl{top:22px;left:26px;max-width:min(520px,60vw)}.tl p{margin:8px 0 0;color:var(--mut);max-width:44ch}
+.cargo{position:absolute;top:24px;right:26px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:46vw}
+button{font:600 15px Saira,Arial,sans-serif;min-height:44px;padding:0 16px;border:1.5px solid #8fa9ad;background:#ffffffd9;color:var(--ink);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}button.go{background:var(--teal);border-color:var(--teal);color:#fff;min-width:118px}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.dock{position:absolute;left:26px;right:26px;bottom:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 22px;align-items:center;background:#fffffff2;padding:14px 20px;border-radius:6px;box-shadow:0 14px 40px #12262b22}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 24px}
+.facts small{color:var(--mut);display:block;font-size:14px}.facts b{font:700 25px/1.1 "Saira Condensed",Arial,sans-serif;font-variant-numeric:tabular-nums}.bad{color:#c1121f}.good{color:#08744f}
+input[type=range]{width:100%;accent-color:var(--teal);height:44px;margin:0;cursor:ew-resize}
+.pin{position:absolute;transform:translate(-50%,-100%);background:#c1121f;color:#fff;font-weight:600;font-size:14px;padding:5px 11px;border-radius:4px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s}.pin::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:26px;background:#c1121f}.pin.ok{background:#08744f}.pin.ok::after{background:#08744f}
+@media(max-width:760px){.tl{left:16px;right:16px;top:14px;max-width:none}.tl p{display:none}h1{font-size:25px}.cargo{top:76px;left:16px;right:16px;max-width:none;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}.cargo button{flex:none;padding:0 12px}.dock{left:10px;right:10px;bottom:10px;padding:12px 14px;gap:8px 14px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts b{font-size:21px}button.go{min-width:92px}}
+@media(max-height:560px){.facts small{font-size:13px}.dock{padding:8px 16px}.tl p{display:none}}
+</style></head><body>
+<div id="v"></div>
+<div class="ui tl"><h1>See inside before you open the doors</h1><p>Drag the slider to move the scanner. Drag the container to turn it. Goods are counted against the packing list as the beam passes.</p></div>
+<div class="cargo" id="cargo" role="group" aria-label="Cargo"></div>
+<div class="pin" id="pin"></div>
+<div class="dock"><div class="facts" id="facts" aria-live="polite"></div><button class="go" id="go">Scan</button><input type="range" id="s" min="0" max="1000" value="0" aria-label="Scanner position"></div>
+<script src="../assets/three.min.js"></script><script src="stage.js"></script><script src="scan.js"></script></body></html>

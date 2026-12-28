@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3D management dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#21102b;--p:#35193f;--p2:#472455;--ink:#fff4ea;--mut:#d3b7cf;--hot:#ff7a59;--sun:#ffc857;--good:#7ee2a8;--bad:#ff8fa3}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:radial-gradient(900px 600px at 85% -10%,#6b2a55 0,transparent 65%),var(--bg);color:var(--ink);font:15px/1.5 Sora,Arial,sans-serif;min-height:100vh}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,3vw,40px);line-height:1.12;font-weight:700;max-width:22ch;text-wrap:balance}h2{font-size:18px;font-weight:600}small{font-size:14px;color:var(--mut)}
+.w{max-width:1440px;margin:auto;padding:18px clamp(14px,2.4vw,34px) 50px}
+.bar{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.bar>b{font-size:20px;display:flex;gap:10px;align-items:center}.bar>b i{width:26px;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--hot) 50%,var(--ink) 50%);transform:rotate(-35deg)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-inline-start:auto}button{font:600 15px Sora,Arial,sans-serif;color:var(--ink);background:var(--p);border:0;border-radius:12px;min-height:44px;padding:0 17px;cursor:pointer;flex:none;box-shadow:0 4px 0 #190b21}button:active{transform:translateY(3px);box-shadow:0 1px 0 #190b21}
+button[aria-pressed=true],button.p{background:var(--hot);color:#2d0c06;box-shadow:0 4px 0 #b8452a}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.top{display:flex;gap:16px 40px;justify-content:space-between;align-items:end;flex-wrap:wrap}.top p{color:var(--mut);margin-top:8px;max-width:60ch}.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{min-height:40px;padding:0 13px;font-size:14px}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0;perspective:1100px}.k{background:linear-gradient(150deg,#73385f,#47224f);border-radius:18px;padding:16px 18px;box-shadow:0 1px 0 #2f1538,0 3px 0 #2b1333,0 5px 0 #27112f,0 7px 0 #230f2a,0 22px 30px #0007;transition:transform .15s}.k b{display:block;font-size:clamp(23px,2.6vw,34px);line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}.k small{color:#f0d6e6}
+.up{color:var(--good)!important}.dn{color:var(--bad)!important}
+.g{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px}.c{background:var(--p);border-radius:22px;padding:18px 20px;box-shadow:0 5px 0 #1b0c23}
+.st{position:relative;height:520px;margin:0 -20px -18px;border-radius:0 0 22px 22px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#6a3164 0,transparent 68%)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:#2a1132;border-radius:10px;padding:8px 13px;font-weight:600;font-size:14px;opacity:0;transition:opacity .15s;max-width:250px}#tip.on{opacity:1}#tip small{color:#6a4a68;display:block;font-weight:400}
+.ins>div{padding:13px 0;border-bottom:1px solid #ffffff1f}.ins>div:last-child{border:0}.ins b{display:block}.r{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff1f;flex-wrap:wrap}.m{height:10px;border-radius:5px;background:#1f0e28;overflow:hidden;flex:1 1 110px}.m i{display:block;height:100%;border-radius:5px}
+.tag{border-radius:8px;padding:3px 10px;font-size:14px;font-weight:600;background:#5d2f63;white-space:nowrap}.tag.r_{background:#ffb3bf;color:#5d0a1b}.tag.y{background:var(--sun);color:#412a00}.tag.g_{background:#a6efc4;color:#06381d}
+.sc{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{font-size:14px;font-weight:400;color:var(--mut);text-align:left;padding:8px 12px 8px 0;white-space:nowrap}td{border-top:1px solid #ffffff1f;padding:11px 12px 11px 0}.n{text-align:right}
+label{display:grid;gap:3px;font-size:14px;color:var(--mut);margin-top:16px}label b{color:var(--ink);font-size:16px}input[type=range]{width:100%;accent-color:var(--hot);height:36px;margin:0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,24px);opacity:0;background:var(--sun);color:#332000;font-weight:600;border-radius:12px;padding:13px 20px;transition:.25s;pointer-events:none;z-index:8;max-width:92vw}#toast.on{opacity:1;transform:translate(-50%,0)}footer{color:var(--mut);font-size:14px;margin-top:28px}
+@media(max-width:960px){.g{grid-template-columns:minmax(0,1fr)}.kp{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.st{height:400px}.tabs{margin:0;width:100%}.k{padding:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="w"><div class="bar"><b><i></i>Rawaq Pharma</b><div class="tabs" id="tabs"></div></div><div id="app"></div><footer>Rawaq Pharma is a fictional medicine distributor. All figures are sample data.</footer></div><div id="tip"></div><div id="toast" role="status"></div>
+<script src="../assets/three.min.js"></script><script src="stage.js"></script><script src="pharma.js"></script></body></html>
