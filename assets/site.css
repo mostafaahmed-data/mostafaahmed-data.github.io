@@ -512,3 +512,17 @@ nav{padding:10px 22px;}nav ul{gap:0;align-items:stretch;padding-bottom:16px;}nav
 [dir=rtl] .hero h1{font-size:37px;}
 [dir=rtl] :is(.w-homes,.w-stone,.w-pharma) .shot{transform:rotateX(7deg);}
 }
+
+/* ==========================================
+   SCROLL STORY
+========================================== */
+.story{background:#0a261e;}
+.story .cap{max-width:620px;margin:0 auto 34px;}.story .cap h2{color:var(--cream);font-size:clamp(30px,3.6vw,50px);}.story .cap p{color:var(--soft);font-size:18px;margin-top:12px;}.story .cap .btn{display:inline-block;margin-top:26px;}
+.story.on{height:520vh;padding:0;background:radial-gradient(1100px 760px at 66% 30%,#164a39 0,#071c16 70%) fixed;}
+[dir=rtl] .story.on{background-image:radial-gradient(1100px 760px at 34% 30%,#164a39 0,#071c16 70%);}
+.on .story-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;}
+#story3d{position:absolute;inset:0;}#story3d canvas{display:block;}
+.on .cap{position:absolute;inset-inline-start:6%;top:50%;width:min(33%,430px);margin:0;transform:translateY(calc(-50% + var(--dy,0px)));opacity:0;}
+.story-bar{position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;}[dir=rtl] .story-bar{transform-origin:right;}
+@media(max-width:900px){.story.on{height:440vh;background-attachment:scroll;}.on .cap{inset-inline:22px;width:auto;top:auto;bottom:44px;transform:translateY(var(--dy,0px));}.story .cap h2{font-size:29px;}.story .cap p{font-size:16px;margin-top:8px;}.story .cap .btn{margin-top:16px;}}
+@media(max-width:900px){.on #story3d{inset:66px 0 auto;height:calc(100svh - 66px - 235px);-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent);}}

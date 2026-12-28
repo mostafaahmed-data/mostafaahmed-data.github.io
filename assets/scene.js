@@ -4,7 +4,7 @@ const box = document.getElementById('scene3d');
 if (!box || !window.THREE || !THREE.Water) return;
 const T = THREE, still = matchMedia('(prefers-reduced-motion:reduce)').matches, small = innerWidth < 900;
 let R; try { R = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); } catch (e) { return; }   // The still picture stays when WebGL is missing.
-let ratio = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75); R.setPixelRatio(ratio);
+let ratio = Math.min(Math.max(devicePixelRatio || 1, 1.25), small ? 2 : 1.75); R.setPixelRatio(ratio);
 R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false;
 const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .5, 900), col = h => new T.Color(h).convertSRGBToLinear();
 scene.fog = new T.Fog(col('#2c3324'), 62, 250);
@@ -105,7 +105,7 @@ function frame() { const now = performance.now(), t = still ? 9 : (now - t0) / 1
   if (n % 3 === 0) R.shadowMap.needsUpdate = true; water.material.uniforms.time.value = t * .45;
   cx += (mx - cx) * .045; cy += (my - cy) * .045; dr += (drag - dr) * .09; const k = still ? 1 : ease(t / 3.6), a = (wide ? .43 : .5) + (1 - k) * .55 + cx * .22 + dr + (still ? 0 : Math.sin(t * .16) * .035), r = (wide ? 55 : 62) + (1 - k) * 20, h = 5.4 + (1 - k) * 9 - cy * 3.2;
   cam.position.set(1.5 + Math.sin(a) * r, Math.max(1.4, h), Math.cos(a) * r); look.set(wide ? 1.5 : 2, wide ? 6.1 : 6.2, 0); cam.lookAt(look); R.render(scene, cam);
-  if (!still && !lite) { const d = now - last; if (n > 6 && d < 3000) { slow = slow * .85 + d * .15; if (++seenF > 5 && slow > 150) rest(); else if (seenF > 10 && slow > 42) { if (ratio > .76) { ratio = Math.max(.75, ratio * .7); R.setPixelRatio(ratio); size(); slow = 0; seenF = 0; } else if (slow > 90) rest(); } } } last = now; }   // Slower devices get a lighter picture.
+  if (!still && !lite) { const d = now - last; if (n > 6 && d < 3000) { slow = slow * .85 + d * .15; if (++seenF > 5 && slow > 150) rest(); else if (seenF > 10 && slow > 42) { if (ratio > Math.min(devicePixelRatio || 1, 1.25)) { ratio = Math.max(Math.min(devicePixelRatio || 1, 1.25), ratio * .8); R.setPixelRatio(ratio); size(); slow = 0; seenF = 0; } else if (slow > 90) rest(); } } } last = now; }   // Slower devices get a lighter picture.
 // Too slow even at the lightest setting: show the finished scene as a still picture.
 function rest() { lite = true; t0 = performance.now() - 9000; placed = 0; }
 function size() { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; R.setSize(w, h); wide = innerWidth > 900; cam.aspect = w / h; cam.fov = wide ? 28 : 31; if (wide) cam.setViewOffset(w, h, -w * .205 * (document.dir === 'rtl' ? -1 : 1), h * .02, w, h); else cam.clearViewOffset(); cam.updateProjectionMatrix(); }
